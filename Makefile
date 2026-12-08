@@ -1,5 +1,5 @@
 APP       := Pounce
-VERSION   := 1.5.0
+VERSION   := 1.6.0
 BUILD     := build
 BUNDLE    := $(BUILD)/$(APP).app
 BINARY    := $(BUNDLE)/Contents/MacOS/$(APP)
@@ -7,7 +7,7 @@ DMG       := $(BUILD)/$(APP).dmg
 PREFIX    ?= /Applications
 
 SWIFTC    := swiftc
-MIN_MACOS := 27.0
+MIN_MACOS := 26.0
 TARGET    := -target arm64-apple-macos$(MIN_MACOS) -swift-version 6
 
 CORE_SRC  := $(wildcard Sources/Core/*.swift)

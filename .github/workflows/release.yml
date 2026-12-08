@@ -77,7 +77,7 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" Pounce.dmg Pounce.zip Pounce.zip.sig \
             --title "Pounce ${GITHUB_REF_NAME#v}" \
-            --notes "Free and open source, for Macs with Apple silicon running macOS 27 or later. Install it with Homebrew: \`brew install ${{ github.repository_owner }}/tap/pounce\`, or download Pounce.dmg and drag Pounce to Applications. See the README for the first launch."
+            --notes "Free and open source, for Macs with Apple silicon running macOS 26 or later. Install it with Homebrew: \`brew install ${{ github.repository_owner }}/tap/pounce\`, or download Pounce.dmg and drag Pounce to Applications. See the README for the first launch."
       # The cask in <owner>/homebrew-tap, updated through a deploy key that can write to that repository.
       - name: Update the Homebrew cask
         if: env.SKIP_RELEASE != '1'

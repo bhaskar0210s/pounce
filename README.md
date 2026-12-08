@@ -113,7 +113,7 @@ another shortcut for Pounce.
 
 ## Install
 
-Pounce runs on Macs with Apple silicon, on macOS 27 or later. Install it with Homebrew:
+Pounce runs on Macs with Apple silicon, on macOS 26 or later. Install it with Homebrew:
 
 ```sh
 brew install bhaskar0210s/tap/pounce

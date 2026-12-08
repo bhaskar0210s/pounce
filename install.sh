@@ -11,8 +11,8 @@ set -eu
 repo="bhaskar0210s/pounce"
 id="app.pounce.Pounce"
 
-if [ "$(uname -m)" != "arm64" ] || [ "$(sw_vers -productVersion | cut -d. -f1)" -lt 27 ]; then
-    echo "Pounce needs a Mac with Apple silicon and macOS 27 or later." >&2
+if [ "$(uname -m)" != "arm64" ] || [ "$(sw_vers -productVersion | cut -d. -f1)" -lt 26 ]; then
+    echo "Pounce needs a Mac with Apple silicon and macOS 26 or later." >&2
     exit 1
 fi
 
