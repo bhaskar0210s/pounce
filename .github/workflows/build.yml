@@ -8,16 +8,25 @@ on:
 jobs:
   build:
     runs-on: xcode-27
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: Xcode
+      - name: Toolchain
         run: |
-          xcodebuild -version
-          swiftc --version
+          cargo --version
+          rustc --version
       - name: Unit tests
         run: make test
       - name: Build
         run: make dmg
+      - name: Smoke test (the test copy starts, loads apps and answers)
+        run: |
+          make harness
+          printf 'apps /System/Applications/Calculator.app|/System/Applications/Notes.app\nstate\nquit\n' \
+            | build/PounceTest.app/Contents/MacOS/Pounce > "$RUNNER_TEMP/smoke.txt"
+          cat "$RUNNER_TEMP/smoke.txt"
+          grep -q '^ok 2 apps$' "$RUNNER_TEMP/smoke.txt"
+          defaults delete app.pounce.PounceTest || true
       - name: Package
         run: ditto -c -k --keepParent build/Pounce.app Pounce.zip
       - uses: actions/upload-artifact@v7

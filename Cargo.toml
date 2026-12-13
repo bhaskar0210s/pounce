@@ -1,0 +1,40 @@
+[package]
+name = "pounce"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A small, fast app launcher for macOS"
+license = "MIT"
+publish = false
+
+# The calculator, the matching and ranking of names, notes and the search line's editing.
+[lib]
+path = "src/lib.rs"
+doctest = false
+
+# The app; `make` copies it into Pounce.app as Contents/MacOS/Pounce.
+[[bin]]
+name = "pounce-app"
+path = "src/app/main.rs"
+test = false
+
+# `make icon` draws the app icon with this small standalone tool.
+[[example]]
+name = "icon"
+path = "tools/icon.rs"
+test = false
+
+[features]
+# The test copy built by `make harness`: commands on standard input, a window that never takes the keyboard.
+harness = []
+
+# Size first: no unwinding, whole-program optimisation, symbols stripped.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+panic = "abort"

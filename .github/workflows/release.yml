@@ -25,11 +25,11 @@ jobs:
             echo "::notice::The signing secrets aren't set, so this tag isn't released by this workflow."
             echo "SKIP_RELEASE=1" >> "$GITHUB_ENV"
           fi
-      - name: Xcode
+      - name: Toolchain
         if: env.SKIP_RELEASE != '1'
         run: |
-          xcodebuild -version
-          swiftc --version
+          cargo --version
+          rustc --version
       - name: Unit tests
         if: env.SKIP_RELEASE != '1'
         run: make test

@@ -5,7 +5,7 @@
 <p align="center"><b>A small, fast app launcher for your Mac.</b><br>
 Press <kbd>⌘</kbd><kbd>Space</kbd>, type a few letters, press <kbd>Return</kbd>. It looks only through the apps,
 notes and settings you choose, and it does sums too.<br>
-About 530 KB on disk and 9 MB of memory, with no CPU while idle.</p>
+About 510 KB on disk and 8 MB of memory, with no CPU while idle.</p>
 
 <p align="center">
   <img src="docs/search-dark.png" width="430" alt="Pounce finding Mail and Maps in dark mode">
@@ -135,7 +135,8 @@ paid Apple developer account), so the first time you open it macOS says it can't
 malware. Choose **Done**, then open System Settings → Privacy & Security and click **Open Anyway** next to
 Pounce. You only need to do this once.
 
-**Or build it yourself** with the Xcode command line tools (`xcode-select --install`):
+**Or build it yourself** with the Xcode command line tools (`xcode-select --install`) and
+[Rust](https://rustup.rs):
 
 ```sh
 git clone https://github.com/bhaskar0210s/pounce.git
@@ -153,31 +154,32 @@ Apps view. Pounce's settings say which one has it, or you can pick another short
 
 ## How it stays small
 
-- Swift and AppKit only: no SwiftUI, no web views, no other code. One optimized, stripped binary of about
-  340 KB. Notes are read with SQLite, which is part of macOS.
+- Native code only: Rust without its standard library, calling AppKit, Core Text and Core Graphics directly
+  through a small Objective-C layer of its own. No web views, no frameworks on top of AppKit, no third-party
+  libraries: the whole app is one binary of about 320 KB. Notes are read with SQLite, which is part of macOS.
 - No system text field. Pounce reads the keyboard itself (input methods still work), because a text field makes
   macOS start an AutoFill helper process of about 13 MB for the app.
 - Everything is drawn on the CPU straight into the window's layer. AppKit's own drawing moves larger views onto
   the GPU, which loads a couple of megabytes of shaders for good.
 - The window exists only while it is open, and the app icons are drawn once, at the size they are shown.
 
-Measured on a MacBook Pro with M1 Pro and macOS 27.2, with ten apps added, using `footprint` (the memory figure
-Activity Monitor shows) and `ps`:
+Measured on a MacBook Pro with M1 Pro and macOS 27.2.1, with ten apps added. Memory is the physical footprint,
+the figure Activity Monitor shows:
 
 | | |
 |---|---|
-| On disk | 528 KB (download: a 268 KB disk image) |
-| Memory, 10 seconds after launch | 9.8 MB |
-| Memory, after 10 idle minutes | 9.2 MB |
-| Memory, during 30 minutes of opening, searching, calculating and settings every 2 seconds | about 15 MB, level from the fifth minute |
-| Processor time in 10 idle minutes | 0.1 seconds |
-| Opening the window | 0.5 ms (median of 50) |
-| Searching, per key | 0.3 ms (median of 50) |
+| On disk | 512 KB (download: a 272 KB disk image) |
+| Memory, 10 seconds after launch | 8.3 MB |
+| Memory, after 10 idle minutes | 8.2 MB |
+| Memory, during 30 minutes of searching or calculating every 2 seconds, with the settings opened once a minute | about 15 MB, level after the first minute |
+| Processor time, from launch through 10 idle minutes | 0.1 seconds, all of it at launch |
+| Opening the window | 0.3 ms (median of 200) |
+| Searching, per key | 0.2 ms (median of 200) |
 
 ## Building and testing
 
 ```sh
-make test       # unit tests for the calculator, the matching, the ranking and reading notes (with sanitizers)
+make test       # unit tests for the calculator, the matching, the ranking, the search line and reading notes
 make harness    # build/PounceTest.app: a copy driven by commands on standard input, for automated tests
-make icon       # redraw the app icon (tools/icon.swift)
+make icon       # redraw the app icon (tools/icon.rs)
 ```
