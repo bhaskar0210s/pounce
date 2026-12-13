@@ -597,7 +597,11 @@ fn read_commands() {
             Queue::main().run(move || run(&command));
         }
     }
-    Queue::main().run(|| unsafe { pounce::os::exit(0) }); // the pipe closed
+    // The pipe closed: give the test clipboard back, as `quit` does.
+    Queue::main().run(|| unsafe {
+        call![app().popup.pasteboard(), releaseGlobally];
+        pounce::os::exit(0)
+    });
 }
 
 pub fn start() {
